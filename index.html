@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artes da Edmilsa</title>
+    <link rel="stylesheet" href="pagInicial.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="imagens/logoSite.png" alt="Logo Artes da Edmilsa">
+            <h1>Artes da Edmilsa</h1>
+        </div>
+        <nav>
+            <a href="index.html" class="active">Início</a>
+            <a href="mesas.html">Mesas</a>
+            <a href="painel.html">Painel</a>
+            <a href="completos.html">Completos</a>
+            <a href="outros.html">Outros</a>
+            <a href="sobre.html">Sobre</a>
+        </nav>
+    </header>
+    <main>
+        <section class="boas-vindas">
+            <h2>Bem-vindo à Artes da Edmilsa!</h2>
+            <p>Sua especialista em artesanato, aluguel de móveis e ornamentação para festas. Transforme seus eventos com peças únicas e de qualidade!</p><br>
+        </section>
+        <section class="carrossel">
+            <div class="slides">
+                <img src="imagens/foto1.png" alt="Artesanato 1" class="slide active">
+                <img src="imagens/foto2.png" alt="Artesanato 2" class="slide">
+                <img src="imagens/foto3.png" alt="Artesanato 3" class="slide">
+            </div>
+            <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="next" onclick="changeSlide(1)">&#10095;</button>
+        </section>
+        <section class="aviso-precos">
+            <h2>Aviso sobre Preços</h2>
+            <p>Os preços são determinados de acordo com as peças escolhidas, ornamentação, se deseja balões, se quer que montemos ou não, e se deseja entrega. Não colocamos preços fixos, pois variam conforme a necessidade. Para saber mais, entre em contato via <a href="https://wa.me/5583998540398">WhatsApp</a>.</p><br>
+        </section>
+        <section class="fotos">
+            <h2>Ornamentações Passadas</h2>
+            <img src="imagens/TemaCompletoBatman.jpeg" alt="Ornamentação 1">
+            <img src="imagens/TemaCompletoSantoAnjo2.jpeg" alt="Ornamentação 2">
+            <img src="imagens/TemaCompletoConfraternizacao.jpeg" alt="Ornamentação 3">
+        </section>
+        <section class="avaliacoes">
+            <h2>Avaliações de Clientes</h2>
+            <div class="avaliacao">
+                <p>"Serviço excelente, adorei as decorações!" - Maria Silva</p>
+            </div>
+            <div class="avaliacao">
+                <p>"Peças lindas e bem cuidadas. Recomendo!" - João Pereira</p>
+            </div>
+            <div class="avaliacao">
+                <p>"Perfeita para minha festa. Obrigada!" - Ana Costa</p>
+            </div>
+        </section>
+    </main>
+    <div class="aviso">
+        <p><strong>ATENÇÃO:</strong> Este site é apenas estático. Para alugar peças, tire um print da peça desejada e envie por WhatsApp para <a href="https://wa.me/5583998540398">(83) 99854-0398</a>.</p>
+    </div>
+    <footer>
+        <p><strong>WhatsApp:</strong> (83) 99854-0398</p>
+        <p><strong>Email:</strong> contato@artesdaedmilsa.com</p>
+        <p><strong>Endereço:</strong> Sítio Cipó, Zona Rural, Cachoeira dos Índios - PB, Brasil.</p>
+    </footer>
+    <script>
+        let slideIndex = 0;
+        showSlides();
+
+        function changeSlide(n) {
+            slideIndex += n;
+            showSlides();
+        }
+
+        function showSlides() {
+            const slides = document.querySelectorAll('.slide');
+            if (slideIndex >= slides.length) slideIndex = 0;
+            if (slideIndex < 0) slideIndex = slides.length - 1;
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[slideIndex].classList.add('active');
+        }
+
+        // Autoplay a cada 3 segundos
+        setInterval(() => changeSlide(1), 3000);
+    </script>
+</body>
+</html>
